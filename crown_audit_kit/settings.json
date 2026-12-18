@@ -1,0 +1,61 @@
+{
+  "version": "2026-12-18",
+  "kit_dir": ".",
+  "engine_dir": "engine",
+  "firm": {
+    "advisory_firm": "Rank Accounting and Consultancy LLC",
+    "signing_entity": "Crown Auditing L.L.C S.O.C"
+  },
+  "defaults": {
+    "report_type": "going concern (liquidation is not automated yet)",
+    "currency": "AED",
+    "rounding": "each line rounded to whole AED, then footed so statements and notes cast",
+    "tax": {
+      "free_amount": 375000,
+      "rate": 0.09,
+      "note": "15 percent only if the group falls under the domestic minimum top-up tax; ask for group revenue"
+    },
+    "legal_reserve": {
+      "rate": 0.05,
+      "cap_of_capital": 0.5,
+      "note": "as seen in the four demo audits; confirm against the articles"
+    },
+    "comparatives": "with a signed prior-year audit report: both years, prior-year numbers regrouped to Crown's lines. Without one: single-year report (config comparatives = none): only the current year is printed, no prior-year column, no comparative-figures note, no prior-year date; the TB opening column is used only inside the cash flow and the equity opening",
+    "outputs": [
+      "audit PDF",
+      "client document request PDF"
+    ],
+    "report_ref_and_date": "left as brackets; Crown assigns them at signing",
+    "outputs_note": "Only the audit report PDF and the client query PDF are made by default (user decision 2026-12-17). The Excel workbook and the internal points file are made only if the user asks for them in the intake.",
+    "zero_lines": "A line that is zero is not printed in the statements or the notes (revenue, share capital, retained earnings, cash, profit before tax, opening cash and the final totals always print). A hidden zero that an auditor would expect to see (depreciation, tax, gratuity, VAT) is reported to the user and put on the client request."
+  },
+  "rules": [
+    "Use only the files the user names. Do not pull in other drafts, other trial balances or earlier-year audits unless the user asks.",
+    "Never invent a company fact (licence, shareholders, dates). If it is not in a document the user gave, the bracket stays and the item goes on the client request.",
+    "Do not reuse the numbers or text of another client's audit, except the fixed standard wording.",
+    "Client data stays local. Never send it to the DeepSeek API. Do not put client names or figures in web searches.",
+    "Class 1 material (STR/SAR, goAML, investigations, litigation) is never ingested.",
+    "Prior-year figures come from the prior auditor's signed report, but the layout is always the Crown format: regroup the prior-year numbers to Crown's lines; never copy the previous auditor's presentation (user decision 2026-12-17).",
+    "Never publish or commit client data. Anything pushed to a repository holds the skill, the engine code, the templates and these settings only."
+  ],
+  "intake": {
+    "accountant_questions_to_self": [
+      "Does the trial balance sum to zero? Which columns are opening and closing, and what is the sign convention?",
+      "Is it a full year? Which year end? Are there prior-year comparatives?",
+      "Is it adjusted? Look for corporate tax, depreciation, gratuity and accrual postings; if none, say the trial balance is unadjusted.",
+      "Which accounts are unusual: balances on the wrong side, clearing accounts, round-sum accounts, large movements?",
+      "Which accounts cannot be mapped confidently by name?",
+      "Related-party and loan accounts, VAT accounts, cash and bank accounts: which exist?"
+    ],
+    "questions_to_user": [
+      "Which trial balance file and which folder holds the company documents (licence, MOA, share register, prior-year audit)?",
+      "Going concern or liquidation?",
+      "Entity name as it must print, and the place line.",
+      "Financial year end. Is there a signed prior-year audit report to take the prior year from? If not, the report is single-year (current year only).",
+      "Corporate tax: 9 percent or 15 percent, and the group revenue if known.",
+      "Report reference number, date, and signing partner, or leave in brackets.",
+      "Outputs: the audit report PDF and the client query PDF are made by default. Do you also want the Excel workbook or the internal points file this time?",
+      "Any account-to-line preference the firm already uses?"
+    ]
+  }
+}

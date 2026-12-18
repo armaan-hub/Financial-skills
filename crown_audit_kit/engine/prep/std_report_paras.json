@@ -1,0 +1,422 @@
+{
+ "report_p3": [
+  {
+   "y": 113.75999999999999,
+   "last_y": 113.75999999999999,
+   "x0": 231.6,
+   "x1": 393.59999999999997,
+   "bold": true,
+   "text": "INDEPENDENT AUDITOR'S REPORT",
+   "n": 1
+  },
+  {
+   "y": 138.24,
+   "last_y": 138.24,
+   "x0": 78.0,
+   "x1": 190.32,
+   "bold": true,
+   "text": "Ref No. - {REF}",
+   "n": 1
+  },
+  {
+   "y": 162.23999999999998,
+   "last_y": 162.23999999999998,
+   "x0": 77.75999999999999,
+   "x1": 90.47999999999999,
+   "bold": true,
+   "text": "To,",
+   "n": 1
+  },
+  {
+   "y": 174.0,
+   "last_y": 174.0,
+   "x0": 77.75999999999999,
+   "x1": 144.72,
+   "bold": true,
+   "text": "The Shareholder",
+   "n": 1
+  },
+  {
+   "y": 185.28,
+   "last_y": 185.28,
+   "x0": 77.75999999999999,
+   "x1": 236.88,
+   "bold": true,
+   "text": "{ENTITY}",
+   "n": 1
+  },
+  {
+   "y": 197.28,
+   "last_y": 197.28,
+   "x0": 78.24,
+   "x1": 198.0,
+   "bold": true,
+   "text": "Dubai - United Arab Emirates",
+   "n": 1
+  },
+  {
+   "y": 221.04,
+   "last_y": 221.04,
+   "x0": 78.24,
+   "x1": 262.56,
+   "bold": true,
+   "text": "Report on the audit of the financial statements",
+   "n": 1
+  },
+  {
+   "y": 244.32,
+   "last_y": 244.32,
+   "x0": 78.0,
+   "x1": 109.92,
+   "bold": true,
+   "text": "Opinion",
+   "n": 1
+  },
+  {
+   "y": 255.12,
+   "last_y": 291.59999999999997,
+   "x0": 78.48,
+   "x1": 547.1999999999999,
+   "bold": false,
+   "text": "We have audited the accompanying financial statements of {ENTITY}.,, - Dubai, United Arab Emirates, which comprise the statement of financial position as at December 31, 2025, and the statement of profit or loss and comprehensive income, statement of changes in shareholders! equity, statement of cash flows for the year then ended and a summary of significant accounting policies and other explanatory information.",
+   "n": 4
+  },
+  {
+   "y": 320.88,
+   "last_y": 345.59999999999997,
+   "x0": 78.72,
+   "x1": 595.1999999999999,
+   "bold": false,
+   "text": "In our opinion, the financial statements present fairly, in all material respects, the financial position of <ENTITY NAME> Dubai, United Arab Emirates, as at December 31, 2025, and its financial performance and \u2122~ its cash flows for the year then ended in accordance with International Financial Reporting Standards (IFRS).",
+   "n": 3
+  },
+  {
+   "y": 371.03999999999996,
+   "last_y": 371.03999999999996,
+   "x0": 78.96,
+   "x1": 145.44,
+   "bold": true,
+   "text": "Basis for opinion",
+   "n": 1
+  },
+  {
+   "y": 381.59999999999997,
+   "last_y": 454.56,
+   "x0": 78.96,
+   "x1": 547.68,
+   "bold": false,
+   "text": "We conducted our audit in accordance with International Standards on Auditing (ISAs). Our responsibilities under those standards are further described in the Auditor\u2019s Responsibilities for the Audit of the Financial Statements section of our report. We are independent of the company in accordance with the requirements of Code of Ethics for Professional Accountants, issued by International Ethics Standards Board for Accountants (IESBA) together with ethical requirements that are relevant to our audit of the financial statements and we have fulfilled our other ethical responsibilities in accordance with these requirements. We believe that the audit evidence we have obtained is sufficient and appropriate to provide a basis for our opinion.",
+   "n": 7
+  },
+  {
+   "y": 479.76,
+   "last_y": 479.76,
+   "x0": 78.72,
+   "x1": 153.12,
+   "bold": true,
+   "text": "Other Information",
+   "n": 1
+  },
+  {
+   "y": 490.56,
+   "last_y": 503.28,
+   "x0": 78.72,
+   "x1": 547.68,
+   "bold": false,
+   "text": "Our opinion on the financial statements does not cover the other information and we do not express any form of assurance conclusion thereon.",
+   "n": 2
+  },
+  {
+   "y": 528.0,
+   "last_y": 577.4399999999999,
+   "x0": 79.2,
+   "x1": 548.16,
+   "bold": false,
+   "text": "In connection with our audit of the financial statements, our responsibility is to read the other information and, in doing so, consider whether the other information is materially inconsistent with the financial statements or our knowledge obtained in the audit, or otherwise appears to be materially misstated. If, based on the work we have performed, we conclude that there is is a material misstatement of this other information, we are required to report that fact. We have nothing to report in this regard,",
+   "n": 5
+  },
+  {
+   "y": 601.92,
+   "last_y": 613.68,
+   "x0": 79.44,
+   "x1": 548.16,
+   "bold": false,
+   "text": "If, based on the work we have performed, we conclude that there is a material misstatement of this other information, we are required to report that fact. We have nothing to report in this regard.",
+   "n": 2
+  },
+  {
+   "y": 637.92,
+   "last_y": 637.92,
+   "x0": 79.67999999999999,
+   "x1": 472.32,
+   "bold": true,
+   "text": "Responsibilities of Management and Those Charged with Governance for the Financial Statements",
+   "n": 1
+  },
+  {
+   "y": 649.1999999999999,
+   "last_y": 685.4399999999999,
+   "x0": 79.67999999999999,
+   "x1": 548.64,
+   "bold": false,
+   "text": "Management is responsible for the preparation and fair presentation of the financial statements in accordance with IFRS and their preparation in compliance with applicable provisions of the UAE Federal Law No. (32) of 2021 (as amended) and for such internal control as management determines is necessary to enable the preparation of financial statements that are free from material misstatement, whether due to fraud or error.",
+   "n": 4
+  },
+  {
+   "y": 696.0,
+   "last_y": 696.0,
+   "x0": 460.32,
+   "x1": 548.4,
+   "bold": false,
+   "text": "(Continued on page 2)",
+   "n": 1
+  }
+ ],
+ "report_p4": [
+  {
+   "y": 113.75999999999999,
+   "last_y": 113.75999999999999,
+   "x0": 448.08,
+   "x1": 545.76,
+   "bold": true,
+   "text": "(Continued from page 1)",
+   "n": 1
+  },
+  {
+   "y": 137.28,
+   "last_y": 161.51999999999998,
+   "x0": 77.75999999999999,
+   "x1": 546.24,
+   "bold": false,
+   "text": "In preparing the financial statements, management is responsible for assessing the company\u2019s ability to continue as a going concern, disclosing, as applicable, matters related to going concern and using the going concern basis of accounting unless management either intends to liquidate the company or to cease operations, or has no realistic alternative but to do so.",
+   "n": 3
+  },
+  {
+   "y": 193.92,
+   "last_y": 193.92,
+   "x0": 77.52,
+   "x1": 473.52,
+   "bold": false,
+   "text": "Those charged with Governance are responsible for overseeing the Company's financial reporting process.",
+   "n": 1
+  },
+  {
+   "y": 215.04,
+   "last_y": 215.04,
+   "x0": 77.52,
+   "x1": 345.36,
+   "bold": true,
+   "text": "Auditor\u2019s Responsibilities for the Audit of the Financial Statements",
+   "n": 1
+  },
+  {
+   "y": 231.84,
+   "last_y": 280.32,
+   "x0": 77.75999999999999,
+   "x1": 547.92,
+   "bold": false,
+   "text": "Our objectives are to obtain reasonable assurance about whether the financial statements as a whole are free from material misstatement, whether due to fraud or error, and to issue an auditor\u2019s report that includes our opinion. Reasonable assurance is a high level of assurance, but is not a guarantee that an audit conducted in accordance with ISAs will always detect a material misstatement when it exists. Misstatements can arise from fraud or error and are considered material if, individually or in the aggregate, they could reasonably be expected to influence the economic decisions of users taken on the basis of",
+   "n": 5
+  },
+  {
+   "y": 293.76,
+   "last_y": 293.76,
+   "x0": 77.75999999999999,
+   "x1": 176.16,
+   "bold": true,
+   "text": "these financial statements.",
+   "n": 1
+  },
+  {
+   "y": 316.08,
+   "last_y": 329.28,
+   "x0": 78.0,
+   "x1": 594.48,
+   "bold": false,
+   "text": "As part of an audit in accordance with ISAs, we exercise professional judgment and maintain professional skepticism throughout the audit. We also: ~",
+   "n": 2
+  },
+  {
+   "y": 352.56,
+   "last_y": 402.0,
+   "x0": 78.24,
+   "x1": 547.4399999999999,
+   "bold": false,
+   "text": "* Identify and assess the risks of material misstatement of the financial statements, whether due to fraud or error, design and perform audit procedures responsive to those risks, and obtain audit evidence that is sufficient and appropriate to provide a basis for our opinion. The risk of not detecting a material misstatement resulting from fraud is higher than for one resulting from error, as fraud may involve collusion, forgery, intentional omissions, misrepresentations, or the override of internal control.",
+   "n": 5
+  },
+  {
+   "y": 425.52,
+   "last_y": 437.76,
+   "x0": 78.72,
+   "x1": 547.1999999999999,
+   "bold": false,
+   "text": "* Obtain an understanding of internal control relevant to the audit in order to design audit procedures that are appropriate in the circumstances, but not for the purpose of expressing an opinion on the effectiveness of the company\u2019s internal control.",
+   "n": 2
+  },
+  {
+   "y": 473.52,
+   "last_y": 486.47999999999996,
+   "x0": 78.72,
+   "x1": 547.4399999999999,
+   "bold": false,
+   "text": "\u00a2 Evaluate the appropriateness of accounting policies used and the reasonableness of accounting estimates and related disclosures made by management.",
+   "n": 2
+  },
+  {
+   "y": 507.35999999999996,
+   "last_y": 556.0799999999999,
+   "x0": 78.96,
+   "x1": 547.92,
+   "bold": false,
+   "text": "* Conclude on the appropriateness of management\u2019s use of the going concern basis of accounting and, based on the audit evidence obtained, whether a material uncertainty exists related to events or conditions that may cast significant doubt on the company\u2019s ability to continue as a going concern. If we conclude that a material uncertainty exists, we are required to draw attention in our auditor\u2019s report to the related disclosures in the financial statements or, if such disclosures are inadequate, to modify our opinion. Our conclusions are based on the audit evidence obtained up to the date of our auditor\u2019s report.",
+   "n": 5
+  },
+  {
+   "y": 588.9599999999999,
+   "last_y": 588.9599999999999,
+   "x0": 79.44,
+   "x1": 458.88,
+   "bold": false,
+   "text": "However, future events or conditions may cause the company to cease to continue as a going concern.",
+   "n": 1
+  },
+  {
+   "y": 616.56,
+   "last_y": 628.3199999999999,
+   "x0": 79.44,
+   "x1": 548.4,
+   "bold": false,
+   "text": "* Evaluate the overall presentation, structure and content of the financial statements, including the disclosures, and whether the financial statements represent the underlying transactions and events in a manner that achieves fair presentation.",
+   "n": 2
+  },
+  {
+   "y": 665.28,
+   "last_y": 677.52,
+   "x0": 79.92,
+   "x1": 548.88,
+   "bold": false,
+   "text": "We communicate with those charged with governance regarding, among other matters, the planned scope and timing of the audit and significant audit findings, including any significant deficiencies in internal control that we identify during our",
+   "n": 2
+  },
+  {
+   "y": 690.72,
+   "last_y": 690.72,
+   "x0": 79.67999999999999,
+   "x1": 100.08,
+   "bold": true,
+   "text": "audit.",
+   "n": 1
+  },
+  {
+   "y": 704.16,
+   "last_y": 704.16,
+   "x0": 460.32,
+   "x1": 548.4,
+   "bold": true,
+   "text": "(Continued on page 3)",
+   "n": 1
+  }
+ ],
+ "report_p5": [
+  {
+   "y": 113.75999999999999,
+   "last_y": 113.75999999999999,
+   "x0": 447.35999999999996,
+   "x1": 545.28,
+   "bold": true,
+   "text": "(Continued from page 2)",
+   "n": 1
+  },
+  {
+   "y": 142.56,
+   "last_y": 142.56,
+   "x0": 77.28,
+   "x1": 290.15999999999997,
+   "bold": true,
+   "text": "Report on Other Legal and Regulatory Requirements",
+   "n": 1
+  },
+  {
+   "y": 166.07999999999998,
+   "last_y": 166.07999999999998,
+   "x0": 77.28,
+   "x1": 274.56,
+   "bold": false,
+   "text": "Further, as required by the UAE Law, we report that:",
+   "n": 1
+  },
+  {
+   "y": 189.84,
+   "last_y": 189.84,
+   "x0": 77.52,
+   "x1": 492.71999999999997,
+   "bold": false,
+   "text": "i) we have obtained all the information and explanations we considered necessary for the purposes of our audit;",
+   "n": 1
+  },
+  {
+   "y": 213.12,
+   "last_y": 225.6,
+   "x0": 77.75999999999999,
+   "x1": 546.24,
+   "bold": false,
+   "text": "ii) the financial statements have been prepared and comply, in all material respects, with the applicable provisions of the UAE Federal Law No. (32) of 2021 (as amended) or the company's Articles of Association;",
+   "n": 2
+  },
+  {
+   "y": 251.28,
+   "last_y": 251.28,
+   "x0": 78.0,
+   "x1": 293.76,
+   "bold": false,
+   "text": "iii) the Company has maintained proper books of account;",
+   "n": 1
+  },
+  {
+   "y": 273.36,
+   "last_y": 305.03999999999996,
+   "x0": 78.24,
+   "x1": 594.9599999999999,
+   "bold": false,
+   "text": "iv) Based on the information that has been made available to us, nothing has come to our attention that causes us to believe that the company has contravened during the financial year ended December 31, 2025, any of the applicable provisions of the UAE Federal Law No. (32) of 2021 (as amended) or the company's Articles of Association, which would materially affect its activities or its financial position as of December 31, 2025. Bs li,",
+   "n": 4
+  },
+  {
+   "y": 373.91999999999996,
+   "last_y": 373.91999999999996,
+   "x0": 78.48,
+   "x1": 195.6,
+   "bold": true,
+   "text": "Crown Auditing L.L.C $.0.C",
+   "n": 1
+  },
+  {
+   "y": 432.47999999999996,
+   "last_y": 432.47999999999996,
+   "x0": 79.2,
+   "x1": 182.4,
+   "bold": true,
+   "text": "Registration Number: 695",
+   "n": 1
+  },
+  {
+   "y": 444.0,
+   "last_y": 444.0,
+   "x0": 79.2,
+   "x1": 200.64,
+   "bold": true,
+   "text": "Dubai \u2014 United Arab Emirates",
+   "n": 1
+  },
+  {
+   "y": 456.24,
+   "last_y": 456.24,
+   "x0": 79.44,
+   "x1": 132.0,
+   "bold": true,
+   "text": "May 18, 2026",
+   "n": 1
+  }
+ ]
+}

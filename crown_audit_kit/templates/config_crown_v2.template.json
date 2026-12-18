@@ -1,0 +1,59 @@
+{
+ "profile": "crown_v2",
+ "entity_name": "<ENTITY NAME AS IT MUST PRINT>",
+ "entity_short": "<Short name>",
+ "place_line": "<Emirate - United Arab Emirates>",
+ "year": 2025,
+ "comparatives": "none",
+ "_comparatives_help": "'none' = single-year report (no prior-year audit). 'given' = two-year report: then also set prior_year, prior_year_pl and prior_year_file.",
+ "prior_year": 2024,
+ "prior_year_pl": true,
+ "prior_year_file": "prior_year.json",
+ "currency": "AED",
+ "tb_path": "<engine-ready TB workbook>.xlsx",
+ "tb_layout": {
+  "type": "tally",
+  "sheet": "Trial Balance",
+  "first_row": 0,
+  "last_row": 0,
+  "total_row": 0
+ },
+ "tax": {
+  "free_amount": 375000,
+  "rate": 0.09
+ },
+ "legal_reserve": {
+  "rate": 0.05,
+  "cap_of_capital": 0.5
+ },
+ "legal_framework_phrase": "UAE Federal Decree Law No. (32) of 2021 (as amended)",
+ "report_ref": "",
+ "report_date": "",
+ "company_facts": {
+  "license_number": "",
+  "issuing_authority": "",
+  "incorporation_date": "",
+  "activities": "",
+  "registered_office": "",
+  "managers": "",
+  "share_count": "",
+  "share_value": "",
+  "shareholders": [
+   {
+    "name": "",
+    "nationality": "",
+    "percent": 0,
+    "amount": 0
+   }
+  ]
+ },
+ "company_facts_source": "<documents the facts came from>",
+ "outputs": {
+  "pdf": true,
+  "xlsx": false,
+  "queries_pdf": true
+ },
+ "output_stem": "<Entity>_Audit_2025_DRAFT",
+ "note_after_text": {},
+ "extra_requests": []
+}

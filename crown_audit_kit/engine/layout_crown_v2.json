@@ -1,0 +1,1265 @@
+{
+  "_help": "Statement layout of the Crown format, built from the Demo A demo (two-year statements, shareholder's current account inside equity, two-year changes in equity). Optional lines are hidden when zero in both years. Values: 'items' define every number. src 'tb' = sum of the mapped trial balance accounts of the same key in mapping.json (y25 = closing, y24 = 'tb_open' (opening) or 'given' (prior_year.json values[key]) or 'zero'). src 'expr' = Python expression over item keys (item__24 = the 2024 value of that item); y24 may be 'same' (same expression for 2024) or 'given'. All values are presentation values: positive numbers, signs are handled by the mapping.",
+  "items": {
+    "ppe_cost": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ppe_accum": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ppe": {
+      "src": "expr",
+      "y25": "ppe_cost - ppe_accum",
+      "y24": "same"
+    },
+    "trade_receivables": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "deposits_with_banks": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "due_from_rp": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "advances": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "inventories": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "cash": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "total_current_assets": {
+      "src": "expr",
+      "y25": "trade_receivables + deposits_with_banks + due_from_rp + advances + inventories + cash",
+      "y24": "same"
+    },
+    "total_assets": {
+      "src": "expr",
+      "y25": "ppe + total_current_assets",
+      "y24": "same"
+    },
+    "etb": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "bank_borrowings_nc": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "loan_from_shareholder": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "total_noncurrent_liabilities": {
+      "src": "expr",
+      "y25": "etb + bank_borrowings_nc + loan_from_shareholder",
+      "y24": "same"
+    },
+    "bank_borrowings_c": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "trade_payables": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "due_to_rp": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "other_payables_ex_tax": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "corporate_tax_payable": {
+      "src": "expr",
+      "y25": "current_tax",
+      "y24": "given"
+    },
+    "other_payables": {
+      "src": "expr",
+      "y25": "other_payables_ex_tax + corporate_tax_payable",
+      "y24": "same"
+    },
+    "total_current_liabilities": {
+      "src": "expr",
+      "y25": "bank_borrowings_c + trade_payables + due_to_rp + other_payables",
+      "y24": "same"
+    },
+    "share_capital": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "sca": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "retained_open": {
+      "src": "expr",
+      "y25": "retained_tb",
+      "y24": "given"
+    },
+    "legal_reserve_open": {
+      "src": "expr",
+      "y25": "legal_reserve_tb",
+      "y24": "given"
+    },
+    "legal_transfer": {
+      "src": "expr",
+      "y25": "max(0, min(LEGAL_RATE * net_profit, LEGAL_CAP * share_capital - legal_reserve_open))",
+      "y24": "given"
+    },
+    "retained_earnings": {
+      "src": "expr",
+      "y25": "retained_open + net_profit - legal_transfer",
+      "y24": "given"
+    },
+    "legal_reserves": {
+      "src": "expr",
+      "y25": "legal_reserve_open + legal_transfer",
+      "y24": "given"
+    },
+    "total_equity": {
+      "src": "expr",
+      "y25": "share_capital + sca + retained_earnings + legal_reserves",
+      "y24": "same"
+    },
+    "total_equity_and_liabilities": {
+      "src": "expr",
+      "y25": "total_equity + total_noncurrent_liabilities + total_current_liabilities",
+      "y24": "same"
+    },
+    "revenue": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "cost_of_revenue": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "gross_profit": {
+      "src": "expr",
+      "y25": "revenue - cost_of_revenue",
+      "y24": "same"
+    },
+    "depreciation": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ga_total": {
+      "src": "expr",
+      "y25": "ga_salaries + ga_rent + ga_communication + ga_legal_visa + ga_bad_debts + ga_promotion + ga_insurance + ga_travel + ga_bank + ga_other",
+      "y24": "same"
+    },
+    "ga_salaries": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ga_rent": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ga_communication": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ga_legal_visa": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ga_bad_debts": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ga_promotion": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ga_insurance": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ga_travel": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ga_bank": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "ga_other": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "management_remuneration": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "finance_expense": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "other_income": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "pbt": {
+      "src": "expr",
+      "y25": "gross_profit - depreciation - ga_total - management_remuneration - finance_expense + other_income",
+      "y24": "same"
+    },
+    "current_tax": {
+      "src": "expr",
+      "y25": "max(0, pbt - TAX_FREE) * TAX_RATE",
+      "y24": "given"
+    },
+    "net_profit": {
+      "src": "expr",
+      "y25": "pbt - current_tax",
+      "y24": "same"
+    },
+    "oci": {
+      "src": "expr",
+      "y25": "0",
+      "y24": "same"
+    },
+    "tci": {
+      "src": "expr",
+      "y25": "net_profit + oci",
+      "y24": "same"
+    },
+    "cf_etb": {
+      "src": "expr",
+      "y25": "etb - etb__24 + etb_paid",
+      "y24": "given"
+    },
+    "etb_paid": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "cf_op_before_wc": {
+      "src": "expr",
+      "y25": "pbt + depreciation + finance_expense + cf_etb",
+      "y24": "same"
+    },
+    "cf_receivables": {
+      "src": "expr",
+      "y25": "-(trade_receivables - trade_receivables__24)",
+      "y24": "given"
+    },
+    "cf_advances": {
+      "src": "expr",
+      "y25": "-(advances - advances__24)",
+      "y24": "given"
+    },
+    "cf_due_from_rp": {
+      "src": "expr",
+      "y25": "-(due_from_rp - due_from_rp__24)",
+      "y24": "given"
+    },
+    "cf_inventories": {
+      "src": "expr",
+      "y25": "-(inventories - inventories__24)",
+      "y24": "given"
+    },
+    "cf_trade_payables": {
+      "src": "expr",
+      "y25": "trade_payables - trade_payables__24",
+      "y24": "given"
+    },
+    "cf_due_to_rp": {
+      "src": "expr",
+      "y25": "due_to_rp - due_to_rp__24",
+      "y24": "given"
+    },
+    "cf_other_payables": {
+      "src": "expr",
+      "y25": "other_payables_ex_tax - other_payables_ex_tax__24",
+      "y24": "given"
+    },
+    "cf_generated": {
+      "src": "expr",
+      "y25": "cf_op_before_wc + cf_receivables + cf_advances + cf_due_from_rp + cf_inventories + cf_trade_payables + cf_due_to_rp + cf_other_payables",
+      "y24": "same"
+    },
+    "cf_etb_paid": {
+      "src": "expr",
+      "y25": "-etb_paid",
+      "y24": "given"
+    },
+    "cf_tax_paid": {
+      "src": "expr",
+      "y25": "-corporate_tax_payable__24",
+      "y24": "given"
+    },
+    "cf_operating": {
+      "src": "expr",
+      "y25": "cf_generated + cf_etb_paid + cf_tax_paid",
+      "y24": "same"
+    },
+    "cf_ppe": {
+      "src": "expr",
+      "y25": "-(ppe_cost - ppe_cost__24)",
+      "y24": "given"
+    },
+    "cf_deposits_with_banks": {
+      "src": "expr",
+      "y25": "-(deposits_with_banks - deposits_with_banks__24)",
+      "y24": "given"
+    },
+    "cf_investing": {
+      "src": "expr",
+      "y25": "cf_ppe + cf_deposits_with_banks",
+      "y24": "same"
+    },
+    "cf_sca": {
+      "src": "expr",
+      "y25": "sca - sca__24",
+      "y24": "given"
+    },
+    "cf_finance_paid": {
+      "src": "expr",
+      "y25": "-finance_expense",
+      "y24": "given"
+    },
+    "cf_borrowings": {
+      "src": "expr",
+      "y25": "(bank_borrowings_nc + bank_borrowings_c + loan_from_shareholder) - (bank_borrowings_nc__24 + bank_borrowings_c__24 + loan_from_shareholder__24)",
+      "y24": "given"
+    },
+    "cf_financing": {
+      "src": "expr",
+      "y25": "cf_sca + cf_finance_paid + cf_borrowings",
+      "y24": "same"
+    },
+    "cf_net": {
+      "src": "expr",
+      "y25": "cf_operating + cf_investing + cf_financing",
+      "y24": "same"
+    },
+    "cf_begin": {
+      "src": "expr",
+      "y25": "cash__24",
+      "y24": "given"
+    },
+    "cf_end": {
+      "src": "expr",
+      "y25": "cf_begin + cf_net",
+      "y24": "same"
+    },
+    "ppe_cost_open": {
+      "src": "expr",
+      "y25": "ppe_cost__24",
+      "y24": "given"
+    },
+    "ppe_additions": {
+      "src": "expr",
+      "y25": "ppe_cost - ppe_cost__24",
+      "y24": "given"
+    },
+    "ppe_accum_open": {
+      "src": "expr",
+      "y25": "ppe_accum__24",
+      "y24": "given"
+    },
+    "legal_transfer_neg": {
+      "src": "expr",
+      "y25": "-legal_transfer",
+      "y24": "given"
+    },
+    "retained_tb": {
+      "src": "tb",
+      "y24": "given"
+    },
+    "legal_reserve_tb": {
+      "src": "tb",
+      "y24": "given"
+    }
+  },
+  "statements": {
+    "financial_position": [
+      {
+        "t": "head",
+        "label": "Assets"
+      },
+      {
+        "t": "head",
+        "label": "Non-current assets"
+      },
+      {
+        "t": "line",
+        "item": "ppe",
+        "label": "Property, plant and equipment",
+        "note": "ppe"
+      },
+      {
+        "t": "sub",
+        "of": [
+          "ppe"
+        ]
+      },
+      {
+        "t": "head",
+        "label": "Current assets:"
+      },
+      {
+        "t": "line",
+        "item": "trade_receivables",
+        "label": "Trade receivables",
+        "note": "trade_receivables",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "inventories",
+        "label": "Inventories",
+        "note": "inventories",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "deposits_with_banks",
+        "label": "Deposits with banks",
+        "note": "deposits_with_banks",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "due_from_rp",
+        "label": "Due from related parties",
+        "note": "related_parties",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "advances",
+        "label": "Advances, deposits and other receivables",
+        "note": "advances",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cash",
+        "label": "Cash in hand and at banks",
+        "note": "cash"
+      },
+      {
+        "t": "sub",
+        "of": [
+          "total_current_assets"
+        ]
+      },
+      {
+        "t": "total",
+        "label": "Total Assets",
+        "item": "total_assets"
+      },
+      {
+        "t": "head",
+        "label": "Equity and Liabilities"
+      },
+      {
+        "t": "head",
+        "label": "Non current Liabilities:"
+      },
+      {
+        "t": "line",
+        "item": "etb",
+        "label": "Employees' terminal benefits",
+        "note": "etb",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "bank_borrowings_nc",
+        "label": "Bank borrowings",
+        "note": "bank_borrowings",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "loan_from_shareholder",
+        "label": "Loan from shareholder",
+        "note": "loan_from_shareholder",
+        "optional": true
+      },
+      {
+        "t": "sub",
+        "of": [
+          "total_noncurrent_liabilities"
+        ]
+      },
+      {
+        "t": "head",
+        "label": "Current Liabilities:"
+      },
+      {
+        "t": "line",
+        "item": "bank_borrowings_c",
+        "label": "Bank borrowings",
+        "note": "bank_borrowings",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "trade_payables",
+        "label": "Trade payables",
+        "note": "trade_payables",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "due_to_rp",
+        "label": "Due to related parties",
+        "note": "related_parties",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "other_payables",
+        "label": "Other payables, accruals and provisions",
+        "note": "other_payables"
+      },
+      {
+        "t": "sub",
+        "of": [
+          "total_current_liabilities"
+        ]
+      },
+      {
+        "t": "head",
+        "label": "Equity:"
+      },
+      {
+        "t": "line",
+        "item": "share_capital",
+        "label": "Share capital",
+        "note": "share_capital"
+      },
+      {
+        "t": "line",
+        "item": "sca",
+        "label": "Shareholder's current a/c",
+        "note": "sca",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "retained_earnings",
+        "label": "Retained earnings",
+        "note": "retained_earnings"
+      },
+      {
+        "t": "line",
+        "item": "legal_reserves",
+        "label": "Legal reserves",
+        "note": "legal_reserves"
+      },
+      {
+        "t": "sub",
+        "of": [
+          "total_equity"
+        ]
+      },
+      {
+        "t": "total",
+        "label": "Total Equity and Liabilities",
+        "item": "total_equity_and_liabilities"
+      }
+    ],
+    "profit_or_loss": [
+      {
+        "t": "line",
+        "item": "revenue",
+        "label": "Revenue",
+        "note": "revenue"
+      },
+      {
+        "t": "line",
+        "item": "cost_of_revenue",
+        "label": "Cost of revenue",
+        "note": "cost_of_revenue",
+        "neg": true
+      },
+      {
+        "t": "sub",
+        "of": [
+          "gross_profit"
+        ],
+        "label": "Gross profit",
+        "plain": true
+      },
+      {
+        "t": "head",
+        "label": "Operating Expenses"
+      },
+      {
+        "t": "line",
+        "item": "depreciation",
+        "label": "Depreciation",
+        "note": "ppe",
+        "neg": true
+      },
+      {
+        "t": "line",
+        "item": "ga_total",
+        "label": "General and administration expenses",
+        "note": "ga",
+        "neg": true
+      },
+      {
+        "t": "line",
+        "item": "management_remuneration",
+        "label": "Management remuneration",
+        "note": "related_parties",
+        "neg": true,
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "finance_expense",
+        "label": "Finance Expense",
+        "note": "finance",
+        "neg": true,
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "other_income",
+        "label": "Other Income",
+        "note": "other_income",
+        "optional": true
+      },
+      {
+        "t": "sub",
+        "of": [
+          "pbt"
+        ],
+        "label": "Profit before tax"
+      },
+      {
+        "t": "line",
+        "item": "current_tax",
+        "label": "Current Tax"
+      },
+      {
+        "t": "sub",
+        "of": [
+          "net_profit"
+        ],
+        "label": "Net profit for the year"
+      },
+      {
+        "t": "line",
+        "item": "oci",
+        "label": "Other comprehensive income / (expenses)"
+      },
+      {
+        "t": "total",
+        "label": "Total Comprehensive Income for the year",
+        "item": "tci"
+      }
+    ],
+    "cash_flows": [
+      {
+        "t": "head",
+        "label": "Cash flows from operating activities:"
+      },
+      {
+        "t": "line",
+        "item": "pbt",
+        "label": "Profit before tax"
+      },
+      {
+        "t": "plain",
+        "label": "Adjustments for:"
+      },
+      {
+        "t": "line",
+        "item": "depreciation",
+        "label": "Depreciation"
+      },
+      {
+        "t": "line",
+        "item": "finance_expense",
+        "label": "Finance expense",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cf_etb",
+        "label": "Employees' terminal benefits",
+        "optional": true
+      },
+      {
+        "t": "sub",
+        "of": [
+          "cf_op_before_wc"
+        ],
+        "label": "Operating profit before working capital changes"
+      },
+      {
+        "t": "plain",
+        "label": "(Increase)/decrease in current assets and liabilities"
+      },
+      {
+        "t": "line",
+        "item": "cf_receivables",
+        "label": "(Increase) / decrease in trade receivables",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cf_advances",
+        "label": "(Increase) / decrease in advances, deposits and other receivables",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cf_due_from_rp",
+        "label": "(Increase) / decrease in due from related parties",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cf_inventories",
+        "label": "(Increase) / decrease in inventories",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cf_trade_payables",
+        "label": "Increase / (decrease) in trade payables",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cf_due_to_rp",
+        "label": "Increase / (decrease) in due to related parties",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cf_other_payables",
+        "label": "Increase / (decrease) in other payables, accruals and provisions",
+        "optional": true
+      },
+      {
+        "t": "sub",
+        "of": [
+          "cf_generated"
+        ],
+        "label": "Cash generated from operating activities"
+      },
+      {
+        "t": "line",
+        "item": "cf_etb_paid",
+        "label": "Employees' terminal benefits paid",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cf_tax_paid",
+        "label": "Corporate tax paid",
+        "optional": true
+      },
+      {
+        "t": "sub",
+        "of": [
+          "cf_operating"
+        ],
+        "label": "Net cash generated from operating activities (A)"
+      },
+      {
+        "t": "head",
+        "label": "Cash flow from Investing activities"
+      },
+      {
+        "t": "line",
+        "item": "cf_ppe",
+        "label": "Property, plant, and equipment"
+      },
+      {
+        "t": "line",
+        "item": "cf_deposits_with_banks",
+        "label": "Deposits with banks",
+        "optional": true
+      },
+      {
+        "t": "sub",
+        "of": [
+          "cf_investing"
+        ],
+        "label": "Net cash generated from investing activities (B)"
+      },
+      {
+        "t": "head",
+        "label": "Cash flows from financing activities:"
+      },
+      {
+        "t": "line",
+        "item": "cf_sca",
+        "label": "Net movement in shareholders' current account",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cf_finance_paid",
+        "label": "Finance expense",
+        "optional": true
+      },
+      {
+        "t": "line",
+        "item": "cf_borrowings",
+        "label": "Borrowings",
+        "optional": true
+      },
+      {
+        "t": "sub",
+        "of": [
+          "cf_financing"
+        ],
+        "label": "Net cash generated from financing activities (C)"
+      },
+      {
+        "t": "sub",
+        "of": [
+          "cf_net"
+        ],
+        "label": "Net increase in cash and cash equivalents (A+B+C)"
+      },
+      {
+        "t": "line",
+        "item": "cf_begin",
+        "label": "Cash and cash equivalents, beginning of the year"
+      },
+      {
+        "t": "total",
+        "label": "Cash and cash equivalents, end of the year",
+        "item": "cf_end"
+      }
+    ]
+  },
+  "changes_in_equity": {
+    "_help": "Two-year statement as in Demo A. Columns: share capital, shareholder's current a/c, retained earnings, legal reserve. Each cell is a presentation value taken from the items (…__24 = 2024 value of the item, the opening of 2024 comes from prior_year.json soce_open_2024). Rows are drawn in this order; the final row of each year is a total row.",
+    "columns": [
+      "share_capital",
+      "sca",
+      "retained_earnings",
+      "legal_reserves"
+    ],
+    "rows": [
+      {
+        "label": "As at January, 2024",
+        "given": "soce_open_2024"
+      },
+      {
+        "label": "Net Profit / (loss) for the year",
+        "cells": {
+          "retained_earnings": "net_profit__24"
+        }
+      },
+      {
+        "label": "Net movements in current account",
+        "cells": {
+          "sca": "cf_sca__24"
+        }
+      },
+      {
+        "label": "Balance at December 31, 2024",
+        "total_row": true,
+        "cells_from": [
+          "share_capital__24",
+          "sca__24",
+          "retained_earnings__24",
+          "legal_reserves__24"
+        ]
+      },
+      {
+        "label": "Net Profit / (loss) for the year",
+        "cells": {
+          "retained_earnings": "net_profit"
+        }
+      },
+      {
+        "label": "Net movements in current account",
+        "cells": {
+          "sca": "cf_sca"
+        }
+      },
+      {
+        "label": "Transfer to legal reserve",
+        "cells": {
+          "retained_earnings": "-legal_transfer",
+          "legal_reserves": "legal_transfer"
+        },
+        "optional": true
+      },
+      {
+        "label": "Balance at December 31, 2025",
+        "total_row": true,
+        "cells_from": [
+          "share_capital",
+          "sca",
+          "retained_earnings",
+          "legal_reserves"
+        ]
+      }
+    ]
+  },
+  "note_order": [
+    "ppe",
+    "trade_receivables",
+    "inventories",
+    "deposits_with_banks",
+    "related_parties",
+    "advances",
+    "cash",
+    "etb",
+    "bank_borrowings",
+    "loan_from_shareholder",
+    "trade_payables",
+    "other_payables",
+    "sca",
+    "retained_earnings",
+    "legal_reserves",
+    "revenue",
+    "cost_of_revenue",
+    "ga",
+    "finance",
+    "other_income"
+  ],
+  "note_numbering": {
+    "fixed": {
+      "share_capital": "2"
+    },
+    "first_free": 6,
+    "_help": "Notes 1 to 5 are the standard text. Notes in note_order are numbered from 6 in that order, skipping a note whose lines are all zero in both years and that has no row on a statement. share_capital is always note 2."
+  },
+  "notes": {
+    "share_capital": {
+      "title": "Share capital",
+      "rows": [
+        {
+          "item": "share_capital",
+          "label": "Share capital"
+        }
+      ]
+    },
+    "ppe": {
+      "title": "Property, plant and equipment",
+      "rows": [
+        {
+          "item": "ppe_cost_open",
+          "label": "Cost at 1 January"
+        },
+        {
+          "item": "ppe_additions",
+          "label": "Additions"
+        },
+        {
+          "item": "ppe_cost",
+          "label": "Cost at 31 December",
+          "bold": true
+        },
+        {
+          "item": "ppe_accum_open",
+          "label": "Accumulated depreciation at 1 January"
+        },
+        {
+          "item": "depreciation",
+          "label": "Charge for the year"
+        },
+        {
+          "item": "ppe_accum",
+          "label": "Accumulated depreciation at 31 December",
+          "bold": true
+        },
+        {
+          "item": "ppe",
+          "label": "Net book value",
+          "total": true
+        }
+      ]
+    },
+    "trade_receivables": {
+      "title": "Trade receivables",
+      "rows": [
+        {
+          "item": "trade_receivables",
+          "label": "Trade receivables",
+          "total": true
+        }
+      ]
+    },
+    "inventories": {
+      "title": "Inventories",
+      "rows": [
+        {
+          "item": "inventories",
+          "label": "Inventories",
+          "total": true
+        }
+      ]
+    },
+    "deposits_with_banks": {
+      "title": "Deposits with banks",
+      "rows": [
+        {
+          "item": "deposits_with_banks",
+          "label": "Deposits with banks",
+          "total": true
+        }
+      ]
+    },
+    "related_parties": {
+      "title": "Related parties",
+      "rows": [
+        {
+          "item": "due_from_rp",
+          "label": "Due from related parties"
+        },
+        {
+          "item": "due_to_rp",
+          "label": "Due to related parties"
+        },
+        {
+          "item": "management_remuneration",
+          "label": "Management remuneration"
+        }
+      ]
+    },
+    "advances": {
+      "title": "Advances, deposits and other receivables",
+      "rows_from_mapping": "advances",
+      "total_item": "advances"
+    },
+    "cash": {
+      "title": "Cash in hand and at banks",
+      "rows_from_mapping": "cash",
+      "total_item": "cash"
+    },
+    "etb": {
+      "title": "Employees' terminal benefits",
+      "rows": [
+        {
+          "item": "etb__24",
+          "label": "Balance at 1 January",
+          "only_y25": true
+        },
+        {
+          "item": "cf_etb",
+          "label": "Provision for the year"
+        },
+        {
+          "item": "cf_etb_paid",
+          "label": "Paid during the year"
+        },
+        {
+          "item": "etb",
+          "label": "Balance at 31 December",
+          "total": true
+        }
+      ]
+    },
+    "bank_borrowings": {
+      "title": "Bank borrowings",
+      "rows": [
+        {
+          "item": "bank_borrowings_nc",
+          "label": "Non-current portion"
+        },
+        {
+          "item": "bank_borrowings_c",
+          "label": "Current portion"
+        }
+      ]
+    },
+    "loan_from_shareholder": {
+      "title": "Loan from shareholder",
+      "rows": [
+        {
+          "item": "loan_from_shareholder",
+          "label": "Loan from shareholder",
+          "total": true
+        }
+      ]
+    },
+    "trade_payables": {
+      "title": "Trade payables",
+      "rows": [
+        {
+          "item": "trade_payables",
+          "label": "Trade payables",
+          "total": true
+        }
+      ]
+    },
+    "other_payables": {
+      "title": "Other payables, accruals and provisions",
+      "rows_from_mapping": "other_payables_ex_tax",
+      "extra_rows": [
+        {
+          "item": "corporate_tax_payable",
+          "label": "Corporate tax payable"
+        }
+      ],
+      "total_item": "other_payables"
+    },
+    "sca": {
+      "title": "Shareholder's current account",
+      "rows": [
+        {
+          "item": "sca__24",
+          "label": "Balance at 1 January",
+          "only_y25": true
+        },
+        {
+          "item": "cf_sca",
+          "label": "Net movement during the year"
+        },
+        {
+          "item": "sca",
+          "label": "Balance at 31 December",
+          "total": true
+        }
+      ]
+    },
+    "retained_earnings": {
+      "title": "Retained earnings",
+      "rows": [
+        {
+          "item": "retained_open",
+          "label": "Balance at 1 January"
+        },
+        {
+          "item": "net_profit",
+          "label": "Net profit for the year"
+        },
+        {
+          "item": "legal_transfer_neg",
+          "label": "Transfer to legal reserves"
+        },
+        {
+          "item": "retained_earnings",
+          "label": "Balance at 31 December",
+          "total": true
+        }
+      ]
+    },
+    "legal_reserves": {
+      "title": "Legal reserves",
+      "rows": [
+        {
+          "item": "legal_reserve_open",
+          "label": "Balance at 1 January"
+        },
+        {
+          "item": "legal_transfer",
+          "label": "Transfer from retained earnings"
+        },
+        {
+          "item": "legal_reserves",
+          "label": "Balance at 31 December",
+          "total": true
+        }
+      ]
+    },
+    "revenue": {
+      "title": "Revenue",
+      "rows": [
+        {
+          "item": "revenue",
+          "label": "Revenue",
+          "total": true
+        }
+      ]
+    },
+    "cost_of_revenue": {
+      "title": "Cost of revenue",
+      "rows": [
+        {
+          "item": "cost_of_revenue",
+          "label": "Cost of revenue",
+          "total": true
+        }
+      ]
+    },
+    "ga": {
+      "title": "General and administration expenses",
+      "rows": [
+        {
+          "item": "ga_salaries",
+          "label": "Salaries and benefits"
+        },
+        {
+          "item": "ga_rent",
+          "label": "Rent"
+        },
+        {
+          "item": "ga_communication",
+          "label": "Communication and utilities"
+        },
+        {
+          "item": "ga_legal_visa",
+          "label": "Legal, professional and visa charges"
+        },
+        {
+          "item": "ga_bad_debts",
+          "label": "Bad debts"
+        },
+        {
+          "item": "ga_promotion",
+          "label": "Business promotion expenses"
+        },
+        {
+          "item": "ga_insurance",
+          "label": "Insurance"
+        },
+        {
+          "item": "ga_travel",
+          "label": "Travelling and conveyance expenses"
+        },
+        {
+          "item": "ga_bank",
+          "label": "Bank charges"
+        },
+        {
+          "item": "ga_other",
+          "label": "Other expenses"
+        }
+      ],
+      "total_item": "ga_total"
+    },
+    "finance": {
+      "title": "Finance cost",
+      "rows": [
+        {
+          "item": "finance_expense",
+          "label": "Finance expense",
+          "total": true
+        }
+      ]
+    },
+    "other_income": {
+      "title": "Other income",
+      "rows": [
+        {
+          "item": "other_income",
+          "label": "Other income",
+          "total": true
+        }
+      ]
+    }
+  }
+}

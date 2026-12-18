@@ -1,0 +1,377 @@
+{
+  "_help": "Each rule: id, group ('<number> <title>'), document, why, when, patterns (regex list, tested on account names), exclude (regex list; an account whose name matches any of them is not a hit), side (credit | debit: the hit must be on that side of the trial balance), hit_over (a hit must have an absolute closing balance above this), amount_from (regex list: the hits that give the Balance column and the {amount} text), balance_mode (abs_sum default | debit_sum | credit_sum), item (crown_v2 only: layout item key or list of keys; its absolute value is the balance, instead of the name hits), min_abs (balance_over), percent (change_over), fills (bracket placeholder in the audit PDF this rule answers). patterns and amount_from are matched with word boundaries unless the pattern already contains \\b or the rule sets raw: true. when: always | name_match | balance_over | change_over | no_prior_pl (fires when there are no 2024 figures) | prior_year_held (fires when the 2024 figures are held). A {amount} sentence is dropped when the balance is zero. Client-specific lines are not rules: put them in the client's config.json under extra_requests.",
+  "rules": [
+    {
+      "id": "company_trade_licence",
+      "group": "1 Company facts",
+      "document": "A copy of the current trade licence, with its expiry date.",
+      "why": "We need to confirm the company is licensed to carry on the business it reports.",
+      "when": "always",
+      "fills": "company facts"
+    },
+    {
+      "id": "company_moa",
+      "group": "1 Company facts",
+      "document": "The memorandum and articles of association, with all amendments.",
+      "why": "The constitution sets the share capital and the rules for owners and managers, which the report must describe.",
+      "when": "always",
+      "fills": "company facts"
+    },
+    {
+      "id": "company_share_register",
+      "group": "1 Company facts",
+      "document": "The share register, with each shareholder's name, nationality, number of shares and percentage held.",
+      "why": "The report must show who owns the company and in what proportion.",
+      "when": "always",
+      "fills": "company facts"
+    },
+    {
+      "id": "company_no_change",
+      "group": "1 Company facts",
+      "document": "Written confirmation that there was no change in share capital or shareholders during 2025, or details of any change.",
+      "why": "Confirms the equity in the accounts is complete for the year.",
+      "when": "always"
+    },
+    {
+      "id": "company_prior_year_statements",
+      "group": "1 Company facts",
+      "document": "The signed financial statements for the year ended 31 December 2024, including the profit and loss account.",
+      "why": "We do not hold the 2024 profit and loss figures, and the report shows them as comparatives.",
+      "when": "no_prior_pl"
+    },
+    {
+      "id": "company_prior_year_signed_original",
+      "group": "1 Company facts",
+      "document": "A copy of the signed financial statements for the year ended 31 December 2024 (the signed original).",
+      "why": "The comparative figures in the report come from them; we need the signed original to confirm them.",
+      "when": "prior_year_held"
+    },
+    {
+      "id": "bank_confirmations",
+      "group": "2 Bank and cash",
+      "document": "A bank confirmation letter for every bank account at 31 December 2025, and the December 2025 statement for each account. Balance at year end: {amount}.",
+      "why": "We confirm bank balances directly with the bank, which is the most reliable evidence of cash.",
+      "when": "always",
+      "amount_from": ["\\bbank\\b|\\bmashreq\\b|\\bbank account"],
+      "exclude": ["charges|interest|loan|income|expense|bank guarantee"],
+      "balance_mode": "debit_sum"
+    },
+    {
+      "id": "cash_count",
+      "group": "2 Bank and cash",
+      "document": "A signed cash count sheet at 31 December 2025, counted and signed by two staff members. Cash in hand: {amount}.",
+      "why": "Confirms that the cash shown as in hand physically exists at year end.",
+      "when": "always",
+      "amount_from": ["^cash$"],
+      "raw": true
+    },
+    {
+      "id": "receivables_ageing",
+      "group": "3 Receivables",
+      "document": "A customer ageing of all trade receivables at 31 December 2025, showing each customer's balance by age. Total trade receivables: {amount}.",
+      "why": "Shows which balances are old and may be hard to collect.",
+      "when": "name_match",
+      "patterns": ["receiv\\w*"],
+      "exclude": ["affiliate|related|group|shareholder|director"],
+      "amount_from": ["receiv\\w*"],
+      "item": "trade_receivables",
+      "fills": "ageing of receivables"
+    },
+    {
+      "id": "receivables_subsequent_receipts",
+      "group": "3 Receivables",
+      "document": "Bank statements or receipts showing cash received from customers after 31 December 2025, matched to the year-end balances.",
+      "why": "Cash received after year end is strong evidence that a balance is real and collectable.",
+      "when": "name_match",
+      "patterns": ["receiv\\w*"]
+    },
+    {
+      "id": "receivables_provision",
+      "group": "3 Receivables",
+      "document": "The calculation of the provision for doubtful debts at 31 December 2025, and the movement in the provision from 2024.",
+      "why": "The provision decides how much of the receivables is shown as collectable in the accounts.",
+      "when": "name_match",
+      "patterns": ["receiv\\w*"],
+      "fills": "movement of the provision"
+    },
+    {
+      "id": "receivables_deposits",
+      "group": "3 Receivables",
+      "document": "A list of each deposit at 31 December 2025, with the party holding it, the amount and the agreement it relates to. Total of deposits: {amount}.",
+      "why": "Deposits are cash held by others. We check that each one is still recoverable and that the agreement supports its balance.",
+      "when": "name_match",
+      "patterns": ["deposit\\w*"],
+      "amount_from": ["deposit\\w*"],
+      "balance_mode": "debit_sum"
+    },
+    {
+      "id": "inventory_stock_count",
+      "group": "4 Inventory",
+      "document": "Signed stock count sheets at or near 31 December 2025 for every store and warehouse, with the date of each count. Inventory at year end: {amount}.",
+      "why": "Shows that the stock in the accounts actually exists and was counted correctly.",
+      "when": "name_match",
+      "patterns": ["inventor\\w*"],
+      "amount_from": ["inventory (asset|interim)"]
+    },
+    {
+      "id": "inventory_valuation_basis",
+      "group": "4 Inventory",
+      "document": "A written description of how inventory is valued (cost, or net realisable value if lower) and the cost method used.",
+      "why": "The valuation method decides the figure in the accounts and must follow the accounting standards.",
+      "when": "name_match",
+      "patterns": ["inventor\\w*"]
+    },
+    {
+      "id": "inventory_variance",
+      "group": "4 Inventory",
+      "document": "An explanation of the inventory variance account, with the count differences and their causes.",
+      "why": "Explains any gap between the stock records and the physical count.",
+      "when": "name_match",
+      "patterns": ["variance\\w*"]
+    },
+    {
+      "id": "payables_ageing",
+      "group": "5 Payables, affiliates and loan",
+      "document": "A supplier ageing of all trade payables at 31 December 2025.",
+      "why": "Shows what the company owes and how old each balance is, to check for missed or late bills.",
+      "when": "name_match",
+      "patterns": ["payab\\w*|creditors?"],
+      "exclude": ["affiliate|related|group|shareholder|director|\\bvat\\b|\\btax\\b"],
+      "amount_from": ["payab\\w*|creditors?"],
+      "balance_mode": "credit_sum",
+      "item": "trade_payables"
+    },
+    {
+      "id": "payables_statements",
+      "group": "5 Payables, affiliates and loan",
+      "document": "Supplier statements, or signed balance confirmations, for the largest trade payables.",
+      "why": "Confirms that the balances agree with what each supplier says is owed.",
+      "when": "name_match",
+      "patterns": ["payab\\w*|creditors?"],
+      "exclude": ["affiliate|related|group|shareholder|director|\\bvat\\b|\\btax\\b"]
+    },
+    {
+      "id": "payables_agent_commission",
+      "group": "5 Payables, affiliates and loan",
+      "document": "The agreements under which commission is owed to agents at 31 December 2025, with the amount due to each agent. Commission payable: {amount}.",
+      "why": "Commission owed to agents is a liability. We check each amount against the agreement and that it was earned in 2025.",
+      "when": "name_match",
+      "patterns": ["\\bcommission\\b.*\\bpayable\\b|\\bpayable\\b.*\\bcommission\\b"],
+      "amount_from": ["\\bcommission\\b.*\\bpayable\\b|\\bpayable\\b.*\\bcommission\\b"],
+      "balance_mode": "credit_sum"
+    },
+    {
+      "id": "related_balance_confirmation",
+      "group": "5 Payables, affiliates and loan",
+      "document": "A signed balance confirmation from each affiliate, related party, group company or shareholder, showing the amount owed by or to that party at 31 December 2025.",
+      "why": "Confirms that each related-party balance agrees with the other party's records.",
+      "when": "name_match",
+      "patterns": ["affiliate|related part|group compan|shareholder|\\bcurrent account\\b|director|partner"],
+      "amount_from": ["affiliate|related part|group compan|shareholder|\\bcurrent account\\b|director|partner"],
+      "item": ["sca", "due_from_rp", "due_to_rp"]
+    },
+    {
+      "id": "related_party_transactions",
+      "group": "5 Payables, affiliates and loan",
+      "document": "A schedule of all transactions with affiliates, related parties, group companies and shareholders during 2025, with amounts and terms.",
+      "why": "The accounts must disclose related-party dealings, and we need to check they were on proper terms.",
+      "when": "name_match",
+      "patterns": ["affiliate|related part|group compan|shareholder|\\bcurrent account\\b|director|partner"],
+      "fills": "related party transactions"
+    },
+    {
+      "id": "loan_agreement",
+      "group": "5 Payables, affiliates and loan",
+      "document": "The signed loan agreement, and any amendments, for each loan account. Balance at year end: {amount}.",
+      "why": "The agreement sets the amount, the rate and the repayment dates, which we need to check the balance and the interest.",
+      "when": "name_match",
+      "patterns": ["\\bloans?\\b"],
+      "exclude": ["advance|credit card|staff|salary"],
+      "side": "credit",
+      "hit_over": 1.0,
+      "amount_from": ["\\bloans?\\b"],
+      "balance_mode": "credit_sum",
+      "item": ["loan_from_shareholder", "bank_borrowings_nc", "bank_borrowings_c"],
+      "fills": "terms of the loan"
+    },
+    {
+      "id": "loan_terms",
+      "group": "5 Payables, affiliates and loan",
+      "document": "A schedule of the interest rate and repayment terms for each loan, with the repayments made during 2025.",
+      "why": "The repayment dates decide how much of the loan is due within one year and how much later.",
+      "when": "name_match",
+      "patterns": ["\\bloans?\\b"],
+      "exclude": ["advance|credit card|staff|salary"],
+      "side": "credit",
+      "hit_over": 1.0,
+      "fills": "terms of the loan"
+    },
+    {
+      "id": "loan_interest_paid",
+      "group": "5 Payables, affiliates and loan",
+      "document": "Bank or payment proof of the interest paid on each loan during 2025.",
+      "why": "Confirms that the interest expense in the profit and loss account was paid or accrued correctly.",
+      "when": "name_match",
+      "patterns": ["\\bloans?\\b"],
+      "exclude": ["advance|credit card|staff|salary"],
+      "side": "credit",
+      "hit_over": 1.0
+    },
+    {
+      "id": "fixed_asset_invoices",
+      "group": "6 Fixed assets and leases",
+      "document": "The purchase invoice for each fixed asset and equipment item, with the purchase date and category. Cost at year end: {amount}.",
+      "why": "Confirms the asset was bought, the company owns it and the cost in the accounts is correct.",
+      "when": "name_match",
+      "patterns": ["equipment|fixed asset|furniture|vehicle|laptop|computer|machin|printer|locker|\\bcar\\b|accumulated"],
+      "amount_from": ["equipment|fixed asset|furniture|vehicle|laptop|computer|machin|printer|locker|\\bcar\\b|accumulated"],
+      "balance_mode": "debit_sum",
+      "item": "ppe_cost"
+    },
+    {
+      "id": "fixed_asset_useful_lives",
+      "group": "6 Fixed assets and leases",
+      "document": "A list of each asset category with the useful life and depreciation method used in 2025.",
+      "why": "The depreciation charge depends on the useful lives chosen, so we check they are reasonable.",
+      "when": "name_match",
+      "patterns": ["equipment|fixed asset|furniture|vehicle|laptop|computer|machin|printer|locker|\\bcar\\b|accumulated"]
+    },
+    {
+      "id": "lease_contracts",
+      "group": "6 Fixed assets and leases",
+      "document": "The lease contract for each rented property, with its Ejari registration certificate and the rent payment schedule.",
+      "why": "Under IFRS 16 a lease must be shown as a right-of-use asset and a lease liability in the accounts.",
+      "when": "name_match",
+      "patterns": ["\\brent\\b|\\blease\\b|ejari"],
+      "exclude": ["current|agent|parent|referral"],
+      "amount_from": ["\\brent\\b|\\blease\\b|ejari"]
+    },
+    {
+      "id": "staff_list",
+      "group": "7 Staff",
+      "document": "A staff list at 31 December 2025, with each employee's joining date, job title and monthly salary.",
+      "why": "We use it to check salary costs and the end-of-service benefit provision.",
+      "when": "always"
+    },
+    {
+      "id": "staff_gratuity",
+      "group": "7 Staff",
+      "document": "A calculation of the end-of-service gratuity provision at 31 December 2025 for each employee, with joining date, basic salary and years of service. Gratuity provision: {amount}.",
+      "why": "The provision is a long-term liability and must follow the UAE Labour Law formula, so we check the figure against the calculation.",
+      "when": "name_match",
+      "patterns": ["gratuity\\w*|end[ -]of[ -]service"],
+      "amount_from": ["gratuity\\w*|end[ -]of[ -]service"],
+      "item": "etb"
+    },
+    {
+      "id": "staff_wps",
+      "group": "7 Staff",
+      "document": "The Wage Protection System (WPS) salary reports for 2025 for all staff.",
+      "why": "Shows that salaries were paid through the bank as UAE law requires.",
+      "when": "always"
+    },
+    {
+      "id": "staff_leave_tickets_bonus",
+      "group": "7 Staff",
+      "document": "Records of unpaid leave, air ticket entitlements and bonus entitlements for each employee at year end.",
+      "why": "Amounts owed to staff at year end are liabilities and must be recorded if not yet paid.",
+      "when": "always"
+    },
+    {
+      "id": "tax_vat_returns",
+      "group": "8 Tax",
+      "document": "The VAT returns filed for each period of 2025, with proof of payment of each amount due. VAT balance at year end: {amount}.",
+      "why": "We check that VAT on sales and purchases is correctly reported and paid to the Federal Tax Authority.",
+      "when": "always",
+      "amount_from": ["\\bvat\\b"]
+    },
+    {
+      "id": "tax_corporate_registration",
+      "group": "8 Tax",
+      "document": "The corporate tax registration certificate and the corporate tax return for the year ended 31 December 2024.",
+      "why": "Confirms the company is registered for corporate tax and that last year's return was filed.",
+      "when": "always"
+    },
+    {
+      "id": "tax_group_revenue",
+      "group": "8 Tax",
+      "document": "The group consolidated revenue for the years ended 31 December 2025 and 2024, or a statement that the company is not part of a group.",
+      "why": "The group's revenue decides whether the company pays corporate tax at 9 percent or at the higher 15 percent rate.",
+      "when": "always"
+    },
+    {
+      "id": "expense_ledgers",
+      "group": "9 Expense ledgers",
+      "document": "The general ledger for each expense account in 2025, showing every entry with its supporting invoice or receipt.",
+      "why": "Lets us check each expense is real, relates to the business and falls in the correct year.",
+      "when": "name_match",
+      "patterns": ["freight\\w*|storage|travel\\w*|fuel|meal\\w*|salar\\w*|conveyance\\w*"],
+      "exclude": ["income|revenue"],
+      "amount_from": ["freight\\w*|storage|travel\\w*|fuel|meal\\w*|salar\\w*|conveyance\\w*"],
+      "balance_mode": "debit_sum"
+    },
+    {
+      "id": "expense_exchange_loss",
+      "group": "9 Expense ledgers",
+      "document": "A computation of the exchange loss for 2025, showing each foreign currency transaction, the rate used and the gain or loss on each.",
+      "why": "The exchange loss depends on the rates used, so we check the rates and the arithmetic.",
+      "when": "name_match",
+      "patterns": ["exchange\\w*|currenc(y|ies)"],
+      "exclude": ["gain|income"],
+      "amount_from": ["exchange\\w*|currenc(y|ies)"],
+      "balance_mode": "debit_sum"
+    },
+    {
+      "id": "expense_commission",
+      "group": "9 Expense ledgers",
+      "document": "The commission agreements, and a list of each person paid commission with the amount paid and the contract it was paid under.",
+      "why": "Commission is often paid to agents, so we need the contract and the payee to check the expense and any tax withheld.",
+      "when": "name_match",
+      "patterns": ["commission\\w*"],
+      "exclude": ["income|payable|receivable"],
+      "amount_from": ["commission\\w*"],
+      "balance_mode": "debit_sum"
+    },
+    {
+      "id": "expense_prepaid",
+      "group": "9 Expense ledgers",
+      "document": "A schedule of prepaid expenses at 31 December 2025, showing each item, its total cost, the part that relates to 2026 and the months it covers. Total prepaid expenses: {amount}.",
+      "why": "Costs paid in 2025 for periods after year end belong to the next year, so we check how much of each payment is carried forward.",
+      "when": "name_match",
+      "patterns": ["prepaid\\w*"],
+      "amount_from": ["prepaid\\w*"],
+      "balance_mode": "debit_sum"
+    },
+    {
+      "id": "management_representation_letter",
+      "group": "10 Management items",
+      "document": "A signed management representation letter, including a statement that the company is a going concern.",
+      "why": "Management confirms in writing that the information given to us is complete and that the company can keep operating.",
+      "when": "always"
+    },
+    {
+      "id": "management_contingent_liabilities",
+      "group": "10 Management items",
+      "document": "A written list of contingent liabilities and capital commitments at 31 December 2025, or confirmation that there are none.",
+      "why": "Obligations that may arise later must be disclosed in the accounts.",
+      "when": "always",
+      "fills": "contingent liabilities"
+    },
+    {
+      "id": "management_events_after_year_end",
+      "group": "10 Management items",
+      "document": "Details of any events after 31 December 2025 that affect the company, such as new disputes, new loans or legal cases.",
+      "why": "Events after year end can change the figures in the accounts or need disclosure.",
+      "when": "always"
+    },
+    {
+      "id": "management_unexplained_balances",
+      "group": "10 Management items",
+      "document": "An explanation of each clearing, outstanding, invoice receipt, different and annual account balance, and when each will be cleared. Total of these balances: {amount}.",
+      "why": "Unexplained balances often hide errors or old items that should be cleared before the accounts are final.",
+      "when": "name_match",
+      "patterns": ["clearing\\w*|outstanding|invoice receipt|different|annual account"],
+      "amount_from": ["clearing\\w*|outstanding|invoice receipt|different|annual account"]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+ "profile": "crown_v2",
+ "_note": "TEMPLATE. Fill groups/accounts with trial balance row ids (r<row>) for each line. Every TB account must be mapped exactly once. Add splits (debit_to / credit_to) for accounts whose side decides the line. Delete lines that do not apply; the report hides zero lines anyway.",
+ "lines": [
+  {
+   "key": "ppe_cost",
+   "label": "Property, plant and equipment, cost",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "ppe_accum",
+   "label": "Accumulated depreciation",
+   "groups": [],
+   "accounts": [],
+   "sign": -1
+  },
+  {
+   "key": "intangible_assets",
+   "label": "Intangible assets (showroom key money)",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "inventories",
+   "label": "Inventories",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "trade_receivables",
+   "label": "Trade receivables",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "due_from_rp",
+   "label": "Due from related parties",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "due_to_rp",
+   "label": "Due to related parties",
+   "groups": [],
+   "accounts": [],
+   "sign": -1
+  },
+  {
+   "key": "advances",
+   "label": "Advances, deposits and other receivables",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "cash",
+   "label": "Cash at banks",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "etb",
+   "label": "Employees' end of service benefits",
+   "groups": [],
+   "accounts": [],
+   "sign": -1
+  },
+  {
+   "key": "other_payables_ex_tax",
+   "label": "Other payables, accruals and provisions",
+   "groups": [],
+   "accounts": [],
+   "sign": -1
+  },
+  {
+   "key": "share_capital",
+   "label": "Share capital",
+   "groups": [],
+   "accounts": [],
+   "sign": -1
+  },
+  {
+   "key": "sca",
+   "label": "Shareholder's current account",
+   "groups": [],
+   "accounts": [],
+   "sign": -1
+  },
+  {
+   "key": "retained_tb",
+   "label": "Retained earnings (TB, before 2025 profit)",
+   "groups": [],
+   "accounts": [],
+   "sign": -1
+  },
+  {
+   "key": "legal_reserve_tb",
+   "label": "Statutory reserve",
+   "groups": [],
+   "accounts": [],
+   "sign": -1
+  },
+  {
+   "key": "revenue",
+   "label": "Revenue",
+   "groups": [],
+   "accounts": [],
+   "sign": -1
+  },
+  {
+   "key": "cost_of_revenue",
+   "label": "Cost of revenue (purchases less returns, discount; no stock movement posted)",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "other_income",
+   "label": "Other income",
+   "groups": [],
+   "accounts": [],
+   "sign": -1
+  },
+  {
+   "key": "depreciation",
+   "label": "Depreciation",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "ga_salaries",
+   "label": "Salaries and benefits",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "ga_rent",
+   "label": "Rent",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "ga_communication",
+   "label": "Communication and utilities",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "ga_legal_visa",
+   "label": "Legal, professional and visa charges",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "ga_insurance",
+   "label": "Insurance",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "ga_travel",
+   "label": "Travelling and conveyance",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "ga_bank",
+   "label": "Bank charges",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  },
+  {
+   "key": "ga_other",
+   "label": "Other expenses",
+   "groups": [],
+   "accounts": [],
+   "sign": 1
+  }
+ ],
+ "splits": [],
+ "details": [
+  {
+   "key": "adv_deposits",
+   "parent": "advances",
+   "label": "Deposits",
+   "groups": [],
+   "sign": 1
+  },
+  {
+   "key": "adv_prepaid_rent",
+   "parent": "advances",
+   "label": "Prepaid rent",
+   "groups": [],
+   "sign": 1
+  },
+  {
+   "key": "adv_prepaid_exp",
+   "parent": "advances",
+   "label": "Prepaid expenses",
+   "groups": [],
+   "sign": 1
+  },
+  {
+   "key": "adv_vat",
+   "parent": "advances",
+   "label": "VAT receivable",
+   "groups": [],
+   "sign": 1
+  },
+  {
+   "key": "adv_loans",
+   "parent": "advances",
+   "label": "Loan account with credit balance (Deepak Lalwani)",
+   "groups": [],
+   "sign": 1
+  },
+  {
+   "key": "cash_in_hand",
+   "parent": "cash",
+   "label": "Cash in hand",
+   "groups": [],
+   "sign": 1
+  },
+  {
+   "key": "cash_at_banks",
+   "parent": "cash",
+   "label": "Cash at banks",
+   "groups": [],
+   "sign": 1
+  },
+  {
+   "key": "op_vat",
+   "parent": "other_payables_ex_tax",
+   "label": "VAT payable (net)",
+   "groups": [],
+   "sign": -1
+  },
+  {
+   "key": "op_cash_credit",
+   "parent": "other_payables_ex_tax",
+   "label": "Cash in hand, credit balance (to be explained)",
+   "groups": [],
+   "sign": -1
+  }
+ ],
+ "ignored": []
+}
